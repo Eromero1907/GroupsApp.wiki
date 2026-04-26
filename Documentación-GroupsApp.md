@@ -347,7 +347,7 @@ Los **Security Groups** de la API **EC2** (también asociados a **RDS**, **Elast
 - **Security Group** del **bastion** con **SSH (22)** según orígenes definidos en consola.  
 - **ElastiCache** con un SG cuyo *inbound* restringe el puerto de Redis (p. ej. **6379** o **6380** con TLS) al eje de la aplicación.
 
-**S3** y el frontend estático no se modelan como “puerto en instancia de aplicación” mediante SG hacia EC2: el acceso se gobierna con **IAM**, **HTTPS** a la API de S3, **política de *bucket*** y **CORS**.
+**S3** y el frontend estático no se modelan como “puerto en instancia de aplicación” mediante SG hacia EC2: el acceso se gobierna con **IAM**, **política de *bucket*** y **CORS**.
 
 **Relación lógica (Security Groups):**
 
@@ -368,7 +368,7 @@ flowchart LR
     SGB[SG Bastion]
     SGRDS[SG RDS]
   end
-  U -->|HTTP/HTTPS| NLB
+  U -->|HTTP| NLB
   NLB -->|80/443| SGN
   SGN <-.-> SGCEKS
   SGCEKS --> SGCEKS
